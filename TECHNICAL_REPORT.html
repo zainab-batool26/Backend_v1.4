@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Qari — Technical Stack &amp; Model Report</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0f2f8;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+
+    /* ── Colour tokens ────────────────────────────────────────────────────── */
+    :root {
+      --purple:      #7c3aed;
+      --purple-light:#ede9fe;
+      --purple-mid:  #a78bfa;
+      --dark:        #1e293b;
+      --muted:       #64748b;
+      --border:      #e2e8f0;
+      --card:        #ffffff;
+      --success:     #16a34a;
+      --info:        #0284c7;
+      --warning:     #d97706;
+      --badge-bg:    #f1f5f9;
+    }
+
+    /* ── Cover page ───────────────────────────────────────────────────────── */
+    .cover {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a78bfa 100%);
+      color: #fff;
+      padding: 72px 40px 56px;
+      text-align: center;
+    }
+    .cover .logo-ring {
+      width: 88px; height: 88px;
+      background: rgba(255,255,255,.15);
+      border: 3px solid rgba(255,255,255,.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+      margin: 0 auto 24px;
+    }
+    .cover h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -.5px; }
+    .cover .subtitle { font-size: 1.1rem; opacity: .85; margin-top: 8px; }
+    .cover .meta {
+      margin-top: 28px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 24px;
+      font-size: .9rem; opacity: .8;
+    }
+    .cover .meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── Layout ──────────────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* ── Section titles ──────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 1.35rem; font-weight: 700;
+      color: var(--purple);
+      border-left: 4px solid var(--purple);
+      padding-left: 14px;
+      margin: 48px 0 20px;
+    }
+    .section-title:first-of-type { margin-top: 0; }
+
+    /* ── Cards ───────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .card-title {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    /* ── Grid ────────────────────────────────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ── Badges ──────────────────────────────────────────────────────────── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: .78rem; font-weight: 600;
+      color: var(--muted);
+    }
+    .badge.purple { background: var(--purple-light); color: var(--purple); border-color: var(--purple-mid); }
+    .badge.green  { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .badge.blue   { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    .badge.orange { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+
+    /* ── Tech table ──────────────────────────────────────────────────────── */
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    thead th {
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 2px solid var(--purple-mid);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 10px 14px; vertical-align: top; }
+    tbody tr:hover { background: #fafbff; }
+
+    /* ── Model highlight boxes ───────────────────────────────────────────── */
+    .model-box {
+      background: linear-gradient(135deg, var(--purple-light) 0%, #f8faff 100%);
+      border: 1.5px solid var(--purple-mid);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .model-box h3 {
+      font-size: 1rem; font-weight: 700; color: var(--purple);
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .model-box .detail-row {
+      display: flex; flex-wrap: wrap; gap: 8px 20px;
+      margin-top: 12px;
+    }
+    .model-box .detail-row span {
+      font-size: .85rem; color: var(--muted);
+    }
+    .model-box .detail-row strong { color: var(--dark); }
+
+    /* ── Pipeline diagram ────────────────────────────────────────────────── */
+    .pipeline {
+      display: flex; align-items: stretch;
+      flex-wrap: wrap; gap: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .pipe-step {
+      flex: 1; min-width: 140px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+    }
+    .pipe-step + .pipe-step::before {
+      content: '→';
+      position: absolute; left: -10px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem; color: var(--purple-mid);
+    }
+    .pipe-step .icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .pipe-step .label { font-size: .82rem; font-weight: 700; color: var(--dark); }
+    .pipe-step .sub   { font-size: .75rem; color: var(--muted); margin-top: 3px; }
+    .pipe-step:nth-child(odd)  { background: #fafbff; }
+    .pipe-step:nth-child(even) { background: var(--card); }
+
+    /* ── Rule accuracy table ─────────────────────────────────────────────── */
+    .rule-row td:first-child { font-weight: 600; }
+    .meter {
+      height: 8px; border-radius: 4px;
+      background: var(--border); overflow: hidden;
+      display: inline-block; width: 100px; vertical-align: middle;
+      margin-left: 8px;
+    }
+    .meter-fill { height: 100%; border-radius: 4px; background: var(--purple); }
+
+    /* ── Footer ──────────────────────────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 32px 16px;
+      font-size: .83rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+
+    /* ── Print ───────────────────────────────────────────────────────────── */
+    @media print {
+      body { background: #fff; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .model-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="logo-ring">🕌</div>
+  <h1>Al-Qari</h1>
+  <p class="subtitle">Technical Stack &amp; AI Model Report — Backend System</p>
+  <div class="meta">
+    <span>📅 May 2026</span>
+    <span>🔖 Version 1.0.0</span>
+    <span>📍 Supervisor Submission</span>
+    <span>🐍 Python 3.11 · FastAPI · Faster-Whisper</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ MAIN CONTENT ════════════ -->
+<div class="container">
+
+  <!-- ─── 1. Executive Summary ──────────────────────────────────────── -->
+  <h2 class="section-title">1 · Executive Summary</h2>
+  <div class="card">
+    <p>
+      Al-Qari is a mobile-first Quranic recitation learning platform. The backend provides
+      a real-time WebSocket pipeline that streams audio from the Flutter app, transcribes it
+      using a Quran-specific Whisper model, performs acoustic Tajweed analysis (Madd, Qalqalah,
+      Ghunnah), and returns word-level colour-annotated feedback within seconds of the
+      user finishing their recitation. All 114 surahs with full-surah mode are supported.
+    </p>
+  </div>
+
+  <!-- ─── 2. Architecture Overview ─────────────────────────────────── -->
+  <h2 class="section-title">2 · Architecture Overview</h2>
+
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="icon">📱</div>
+      <div class="label">Flutter App</div>
+      <div class="sub">PCM-16 audio stream<br>16 kHz mono</div>
+    </div>
+    <div class="pipe-step">
+      <div class="icon">🔌</div>
+      <div class="label">WebSocket</div>
+      <div class="sub">ws://host:8000<br>/ws/recite</div>
+    </div>
+    <div class="pipe-step">
+      <div class="icon">🎙️</div>
+      <div class="label">Faster-Whisper</div>
+      <div class="sub">Quran ASR model<br>Arabic transcription</div>
+    </div>
+    <div class="pipe-step">
+      <div class="icon">📐</div>
+      <div class="label">Tajweed Checker</div>
+      <div class="sub">Acoustic rule analysis<br>LibROSA + SciPy</div>
+    </div>
+    <div class="pipe-step">
+      <div class="icon">🔤</div>
+      <div class="label">Word Aligner</div>
+      <div class="sub">Fuzzy SequenceMatcher<br>missed / error / correct</div>
+    </div>
+    <div class="pipe-step">
+      <div class="icon">📊</div>
+      <div class="label">Result JSON</div>
+      <div class="sub">Score + word annotations<br>+ Urdu/English feedback</div>
+    </div>
+  </div>
+
+  <!-- ─── 3. Backend Technology Stack ──────────────────────────────── -->
+  <h2 class="section-title">3 · Backend Technology Stack</h2>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Version</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge purple">Runtime</span></td>
+          <td><strong>Python</strong></td>
+          <td>3.11.0</td>
+          <td>Primary language for all backend services</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">Web Framework</span></td>
+          <td><strong>FastAPI</strong></td>
+          <td>0.115.0</td>
+          <td>Async REST + WebSocket API framework; auto-generates OpenAPI docs at <code>/docs</code></td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">Server</span></td>
+          <td><strong>Uvicorn</strong> (standard)</td>
+          <td>0.32.0</td>
+          <td>ASGI server with WebSocket support; Gunicorn wrapper for production</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">ASR / AI</span></td>
+          <td><strong>Faster-Whisper</strong></td>
+          <td>1.1.0</td>
+          <td>CTranslate2-optimised Whisper inference with real-time word-level timestamps</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">AI / ML</span></td>
+          <td><strong>PyTorch</strong></td>
+          <td>≥ 2.0.0</td>
+          <td>Model device management (CUDA / CPU auto-detect); dependency for Faster-Whisper</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">AI / ML</span></td>
+          <td><strong>Transformers</strong> (HuggingFace)</td>
+          <td>4.47.0</td>
+          <td>Model hub access; used for fetching Quran-specific Whisper weights</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Audio DSP</span></td>
+          <td><strong>LibROSA</strong></td>
+          <td>0.10.2</td>
+          <td>RMS energy, spectral analysis, audio loading at 16 kHz — used by Tajweed checker</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Audio DSP</span></td>
+          <td><strong>SciPy</strong></td>
+          <td>1.14.1</td>
+          <td>Butterworth bandpass filter (250–500 Hz nasal band) for Ghunnah detection</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Audio DSP</span></td>
+          <td><strong>NumPy</strong></td>
+          <td>1.26.4</td>
+          <td>Array operations on audio PCM frames; energy calculations</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Audio I/O</span></td>
+          <td><strong>SoundFile</strong></td>
+          <td>0.12.1</td>
+          <td>Reading/writing WAV PCM buffers; interop with LibROSA</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Audio I/O</span></td>
+          <td><strong>Pydub</strong></td>
+          <td>0.25.1</td>
+          <td>Format conversion (MP3/M4A → WAV 16 kHz mono) for non-streaming endpoints</td>
+        </tr>
+        <tr>
+          <td><span class="badge orange">Data / Validation</span></td>
+          <td><strong>Pydantic</strong></td>
+          <td>2.10.3</td>
+          <td>Request/response schema validation; all API models defined as Pydantic classes</td>
+        </tr>
+        <tr>
+          <td><span class="badge orange">Data</span></td>
+          <td><strong>Quran Text JSON</strong></td>
+          <td>Custom</td>
+          <td>All 114 surahs, full Arabic text (Uthmanic rasm), in-memory at startup</td>
+        </tr>
+        <tr>
+          <td><span class="badge orange">Data</span></td>
+          <td><strong>Tajweed Rules JSON</strong></td>
+          <td>Custom</td>
+          <td>Word-position-indexed Madd / Qalqalah / Ghunnah rule definitions per ayah</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Text Matching</span></td>
+          <td><strong>difflib.SequenceMatcher</strong></td>
+          <td>stdlib</td>
+          <td>LCS-based exact + fuzzy (≥ 70% similarity) word alignment between reference and transcription</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Unicode</span></td>
+          <td><strong>Arabic Normaliser</strong></td>
+          <td>Custom</td>
+          <td>Maps Uthmanic script variants (ٱ→ا, ی→ي, ۡ stripped) to standard Arabic before comparison</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Deployment</span></td>
+          <td><strong>Gunicorn + Procfile</strong></td>
+          <td>23.0.0</td>
+          <td>Production-grade process management; compatible with Heroku / Railway</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── 4. Mobile App Technology Stack ───────────────────────────── -->
+  <h2 class="section-title">4 · Mobile App Technology Stack</h2>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge purple">SDK</span></td>
+          <td><strong>Flutter / Dart</strong></td>
+          <td>SDK ^3.9.2</td>
+          <td>Cross-platform UI framework (Android + iOS from single codebase)</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">State Mgmt</span></td>
+          <td><strong>GetX</strong></td>
+          <td>^4.7.3</td>
+          <td>Reactive state, dependency injection, navigation</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">Backend</span></td>
+          <td><strong>Firebase Auth</strong></td>
+          <td>^5.5.2</td>
+          <td>User authentication (Email/Password + Google Sign-In)</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">Backend</span></td>
+          <td><strong>Cloud Firestore</strong></td>
+          <td>^5.6.6</td>
+          <td>NoSQL user progress and session data storage</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Audio</span></td>
+          <td><strong>record</strong></td>
+          <td>6.2.0</td>
+          <td>PCM-16 microphone streaming at 16 kHz mono → WebSocket</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">Network</span></td>
+          <td><strong>web_socket_channel</strong></td>
+          <td>^3.0.2</td>
+          <td>Full-duplex WebSocket client for real-time recitation pipeline</td>
+        </tr>
+        <tr>
+          <td><span class="badge orange">Quran</span></td>
+          <td><strong>quran_library</strong></td>
+          <td>^2.3.1</td>
+          <td>Uthmanic script rendering, page/surah data, Hafs font support</td>
+        </tr>
+        <tr>
+          <td><span class="badge">Permissions</span></td>
+          <td><strong>permission_handler</strong></td>
+          <td>^12.0.1</td>
+          <td>Runtime microphone permission request on Android/iOS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── 5. AI Models ──────────────────────────────────────────────── -->
+  <h2 class="section-title">5 · AI Models Used</h2>
+
+  <!-- Model 1: Faster-Whisper Quran ASR -->
+  <div class="model-box">
+    <h3>🎙️ Model 1 — Quranic Arabic ASR (Automatic Speech Recognition)</h3>
+    <p style="font-size:.93rem;color:#374151">
+      The core transcription model. Converts the user's voice recording into
+      Arabic text, producing word-level timestamps that drive the Tajweed analysis.
+    </p>
+    <div class="detail-row">
+      <span><strong>Model ID:</strong> OdyAsh/faster-whisper-base-ar-quran</span>
+      <span><strong>Source:</strong> HuggingFace Hub</span>
+      <span><strong>Base Architecture:</strong> OpenAI Whisper (base)</span>
+      <span><strong>Fine-tuned on:</strong> Quranic recitation audio</span>
+      <span><strong>Language:</strong> Arabic (ar)</span>
+      <span><strong>Inference engine:</strong> Faster-Whisper (CTranslate2)</span>
+      <span><strong>Device:</strong> Auto — GPU (float16) / CPU (int8)</span>
+      <span><strong>Features used:</strong> word_timestamps=True, VAD filter, beam_size=5 (final eval), beam_size=1 (partials)</span>
+    </div>
+    <div style="margin-top:14px">
+      <span class="badge blue">Pre-trained: OpenAI Whisper Base</span>&nbsp;
+      <span class="badge green">Fine-tuned: Quranic Recitation</span>&nbsp;
+      <span class="badge orange">Optimised: CTranslate2 INT8</span>&nbsp;
+      <span class="badge">Not trained from scratch</span>
+    </div>
+  </div>
+
+  <!-- Model 2: Acoustic Tajweed Checker -->
+  <div class="model-box">
+    <h3>📐 Model 2 — Acoustic Tajweed Rule Checker (Rule-Based DSP)</h3>
+    <p style="font-size:.93rem;color:#374151">
+      A purpose-built signal-processing model that checks three Tajweed rules acoustically
+      on the extracted word-level audio segments. Developed and calibrated specifically for
+      this project — no external pre-trained weights are required.
+    </p>
+    <div class="detail-row">
+      <span><strong>Type:</strong> Rule-based acoustic analysis (custom)</span>
+      <span><strong>Libraries:</strong> LibROSA 0.10.2 · SciPy 1.14.1 · NumPy 1.26.4</span>
+      <span><strong>Input:</strong> Word-segmented PCM audio @ 16 kHz</span>
+      <span><strong>Output:</strong> TajweedError list + overall accuracy %</span>
+    </div>
+
+    <!-- Sub-rules table -->
+    <table style="margin-top:16px; font-size:.88rem;">
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Arabic</th>
+          <th>Letters / Condition</th>
+          <th>Acoustic Feature</th>
+          <th>Threshold / Range</th>
+          <th>Algorithm</th>
+        </tr>
+      </thead>
+      <tbody class="rule-row">
+        <tr>
+          <td><span class="badge blue">MADD</span></td>
+          <td>مد</td>
+          <td>Any long vowel</td>
+          <td>Duration (seconds)</td>
+          <td>
+            Asli: 0.25–0.90 s<br>
+            Wajib: 0.55–1.30 s<br>
+            Lazim: 1.00–2.00 s
+          </td>
+          <td>librosa.load → frame count / sample_rate</td>
+        </tr>
+        <tr>
+          <td><span class="badge orange">QALQALAH</span></td>
+          <td>قلقلة</td>
+          <td>ق ط ب ج د</td>
+          <td>RMS intensity spike ratio</td>
+          <td>spike_ratio ≥ 0.20 (20%)</td>
+          <td>librosa.feature.rms → (max − mean) / mean</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">GHUNNAH</span></td>
+          <td>غنة</td>
+          <td>ن م (with sukun / shadda)</td>
+          <td>Nasal frequency energy<br>+ duration</td>
+          <td>
+            Nasal ratio ≥ 0.30 (30%)<br>
+            Duration: 0.35–0.65 s
+          </td>
+          <td>scipy.signal Butterworth bandpass 250–500 Hz<br>nasal_energy / total_energy</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:14px">
+      <span class="badge purple">Custom-built</span>&nbsp;
+      <span class="badge blue">No pre-training required</span>&nbsp;
+      <span class="badge green">Real-time capable</span>
+    </div>
+  </div>
+
+  <!-- Model 3: Word Aligner -->
+  <div class="model-box">
+    <h3>🔤 Model 3 — Fuzzy Arabic Word Aligner</h3>
+    <p style="font-size:.93rem;color:#374151">
+      Aligns the Whisper transcription against the reference Quranic text at word level,
+      producing per-word statuses: <strong>exact match</strong>, <strong>fuzzy / mispronounced</strong>
+      (≥ 70% char similarity), or <strong>missed</strong>. The final accuracy score is derived
+      from this alignment — not just from the acoustic checks.
+    </p>
+    <div class="detail-row">
+      <span><strong>Type:</strong> Custom algorithmic (two-pass LCS + fuzzy)</span>
+      <span><strong>Library:</strong> difflib.SequenceMatcher (Python stdlib)</span>
+      <span><strong>Pass 1:</strong> Longest Common Subsequence on normalised words</span>
+      <span><strong>Pass 2:</strong> Char-level SequenceMatcher ratio for unmatched words (threshold 0.70)</span>
+      <span><strong>Normalisation:</strong> ٱ→ا, ی→ي, strip diacritics + Uthmanic marks (ۡ ۥ ۦ)</span>
+    </div>
+    <div style="margin-top:14px">
+      <span class="badge purple">Custom-built</span>&nbsp;
+      <span class="badge">No ML weights</span>&nbsp;
+      <span class="badge blue">Unicode-aware</span>
+    </div>
+  </div>
+
+  <!-- ─── 6. API Endpoints ───────────────────────────────────────────── -->
+  <h2 class="section-title">6 · API Endpoints</h2>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Path</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge green">GET</span></td>
+          <td><code>/</code></td>
+          <td>Health check — returns API status and version</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">GET</span></td>
+          <td><code>/api/reference/{surah}/{ayah}</code></td>
+          <td>Returns Arabic text, Tajweed rules, and CDN audio URL for a specific ayah</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">GET</span></td>
+          <td><code>/api/surahs</code></td>
+          <td>Returns metadata for all 114 surahs</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">POST</span></td>
+          <td><code>/api/transcribe</code></td>
+          <td>Upload audio file → returns transcription + word comparison (REST, non-streaming)</td>
+        </tr>
+        <tr>
+          <td><span class="badge blue">POST</span></td>
+          <td><code>/api/check-tajweed</code></td>
+          <td>Upload audio + surah/ayah → full Tajweed evaluation report</td>
+        </tr>
+        <tr>
+          <td><span class="badge orange">GET</span></td>
+          <td><code>/api/visualize/{surah}/{ayah}</code></td>
+          <td>Returns word-by-word colour-coded Tajweed annotation (no audio needed)</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">WS</span></td>
+          <td><code>/ws/recite</code></td>
+          <td><strong>Primary real-time endpoint.</strong> Binary PCM audio stream → live partial transcription → final word-annotated result with accuracy score</td>
+        </tr>
+        <tr>
+          <td><span class="badge green">GET</span></td>
+          <td><code>/docs</code></td>
+          <td>Interactive Swagger UI (auto-generated by FastAPI)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── 7. Real-time Pipeline Detail ─────────────────────────────── -->
+  <h2 class="section-title">7 · Real-Time WebSocket Pipeline</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔄 Partial Transcription</div>
+      <p>
+        Fires every <strong>480 KB</strong> (~15 seconds) of accumulated audio in full-surah mode
+        (every 64 KB / ~2 s in single-ayah mode). Runs Whisper with
+        <code>beam_size=1</code> for low latency. Result is broadcast to the app as
+        <code>{"type":"partial"}</code>.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">✅ Final Evaluation</div>
+      <p>
+        Triggered by <code>{"type":"done"}</code> from the client. Runs Whisper with
+        <code>beam_size=5</code>, applies full acoustic Tajweed checks, runs the
+        two-pass word aligner, and returns a complete
+        <code>{"type":"result"}</code> payload with per-word status and combined accuracy.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">📝 Full-Surah Optimisations</div>
+      <p>
+        Bismillah prefix anchoring, <code>repetition_penalty=1.3</code> to kill tail
+        hallucinations, <code>hallucination_silence_threshold=2.0 s</code>, and
+        <code>condition_on_previous_text=True</code> for cross-chunk context continuity.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">🎯 Accuracy Scoring</div>
+      <p>
+        Score = <em>(words with status "correct" or "no_rule") ÷ total words × 100</em>.
+        Fuzzy-matched (mispronounced) and missed words both reduce the score, so
+        the gauge on the result screen always matches the word-by-word feedback grid.
+      </p>
+    </div>
+  </div>
+
+  <!-- ─── 8. Data Sources ───────────────────────────────────────────── -->
+  <h2 class="section-title">8 · Data Sources</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📖 quran_text.json</div>
+      <p>
+        All 114 surahs with full Uthmanic Arabic text, surah metadata
+        (Arabic/English names, revelation type), and per-ayah numbering.
+        Loaded into memory at server startup for zero-latency lookups.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">📜 tajweed_rules.json</div>
+      <p>
+        Word-position-indexed Tajweed rule definitions keyed as
+        <code>"surah:ayah"</code>. Each entry specifies rule type
+        (MADD / QALQALAH / GHUNNAH), target letter, word text, and
+        expected duration where applicable.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">🔊 CDN Audio</div>
+      <p>
+        Reference recitation audio served from
+        <code>cdn.islamic.network/quran/audio/128/ar.alafasy/{surah}_{ayah}.mp3</code>
+        (Sheikh Mishary Al-Afasy, 128 kbps). URL returned in the
+        <code>ready</code> WebSocket message for in-app playback.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">🎤 User Audio</div>
+      <p>
+        Recorded by the Flutter <code>record</code> plugin as PCM-16, 16 kHz,
+        mono. Streamed in binary chunks over WebSocket and accumulated
+        server-side into a WAV buffer before Whisper processing.
+      </p>
+    </div>
+  </div>
+
+  <!-- ─── 9. Model Summary Table ────────────────────────────────────── -->
+  <h2 class="section-title">9 · Model Summary for Supervisor</h2>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Model Name</th>
+          <th>Type</th>
+          <th>Origin</th>
+          <th>Trained / Fine-tuned?</th>
+          <th>Role in System</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>OdyAsh/faster-whisper-base-ar-quran</strong></td>
+          <td>Transformer ASR (Seq2Seq)</td>
+          <td>HuggingFace Hub</td>
+          <td>
+            <span class="badge green">Fine-tuned</span><br>
+            <small>Base: OpenAI Whisper<br>Fine-tuned on Quranic audio</small>
+          </td>
+          <td>Converts recitation audio to Arabic text with word timestamps</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Acoustic Tajweed Checker</strong></td>
+          <td>Rule-based DSP</td>
+          <td>Custom (this project)</td>
+          <td>
+            <span class="badge orange">Custom-built</span><br>
+            <small>No ML training — threshold-based signal processing</small>
+          </td>
+          <td>Checks Madd duration, Qalqalah bounce, Ghunnah nasal quality on word audio segments</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Fuzzy Arabic Word Aligner</strong></td>
+          <td>Algorithmic (LCS + fuzzy)</td>
+          <td>Custom (this project)</td>
+          <td>
+            <span class="badge orange">Custom-built</span><br>
+            <small>Python stdlib + Unicode normalisation</small>
+          </td>
+          <td>Maps transcription words to reference words; classifies each as exact / mispronounced / missed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── 10. Configuration & Thresholds ───────────────────────────── -->
+  <h2 class="section-title">10 · Acoustic Thresholds &amp; Tuning</h2>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Rule</th><th>Parameter</th><th>Value</th><th>Rationale</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Madd Asli</td><td>Duration range</td><td>0.25 – 0.90 s</td><td>2 harakaat; generous range covers natural speech variation</td></tr>
+        <tr><td>Madd Wajib</td><td>Duration range</td><td>0.55 – 1.30 s</td><td>4–5 harakaat; wider for connected recitation</td></tr>
+        <tr><td>Madd Lazim</td><td>Duration range</td><td>1.00 – 2.00 s</td><td>6 harakaat; broadest range for learners</td></tr>
+        <tr><td>Qalqalah</td><td>Intensity spike threshold</td><td>≥ 0.20 (20%)</td><td>RMS spike ratio; chosen to minimise false positives on non-qalqalah letters</td></tr>
+        <tr><td>Ghunnah</td><td>Nasal energy ratio</td><td>≥ 0.30 (30%)</td><td>250–500 Hz band energy must be ≥ 30% of total to confirm nasal quality</td></tr>
+        <tr><td>Ghunnah</td><td>Duration range</td><td>0.35 – 0.65 s</td><td>2 harakaat ≈ 0.5 s ± 0.15 s</td></tr>
+        <tr><td>Word Aligner</td><td>Fuzzy threshold</td><td>≥ 0.70 (70%)</td><td>Char-level ratio; rescues 1-letter Whisper errors, penalises true mispronunciations</td></tr>
+        <tr><td>Audio</td><td>Sample rate</td><td>16 000 Hz</td><td>Standard for speech models; balances quality and bandwidth</td></tr>
+        <tr><td>Audio</td><td>Bit depth</td><td>PCM 16-bit signed</td><td>Whisper native input format; avoids any re-encoding</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  Al-Qari · Backend Technical Report · Generated May 2026 &nbsp;·&nbsp;
+  Confidential — Supervisor Review Copy
+</footer>
+
+</body>
+</html>
